@@ -20,7 +20,7 @@ npm install
 npm start
 ```
 
-Then open http://localhost:3000 in your browser.
+Then open http://localhost:3001 in your browser.
 
 The 8 flower products are added to the database automatically the first time the server runs.
 
