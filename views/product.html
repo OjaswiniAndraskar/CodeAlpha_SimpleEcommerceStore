@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flower Shop - Product</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Flower Shop</h1>
+    <div>
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+      <a href="/cart">Cart (<span id="cart-count">0</span>)</a>
+      <span id="auth-links"></span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="product">Loading...</div>
+    <p id="msg" class="message"></p>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Get product id from url and load product details
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    async function loadProduct() {
+      const res = await fetch('/api/products/' + id);
+      if (!res.ok) {
+        document.getElementById('product').textContent = 'Product not found';
+        return;
+      }
+      const p = await res.json();
+      document.getElementById('product').innerHTML = `
+        <h2>${p.name}</h2>
+        <p><strong>Price:</strong> $${p.price}</p>
+        <p style="margin-top:10px;">${p.description}</p>
+        <p style="margin-top:15px;">
+          <button class="btn" id="addBtn">Add to Cart</button>
+        </p>
+      `;
+      document.getElementById('addBtn').addEventListener('click', addToCart);
+    }
+
+    async function addToCart() {
+      const res = await fetch('/api/cart/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: id }),
+      });
+      const data = await res.json();
+      const msg = document.getElementById('msg');
+      if (data.success) {
+        msg.className = 'message success';
+        msg.textContent = 'Added to cart!';
+        loadNav(); // refresh cart count
+      } else {
+        msg.textContent = data.error || 'Error';
+      }
+    }
+
+    loadProduct();
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flower Shop - Login</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Flower Shop</h1>
+    <div>
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+      <a href="/cart">Cart (<span id="cart-count">0</span>)</a>
+      <span id="auth-links"></span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="email" name="email" required />
+      <label>Password</label>
+      <input type="password" name="password" required />
+      <p style="margin-top:12px;">
+        <button type="submit" class="btn">Login</button>
+      </p>
+    </form>
+    <p class="message" id="msg"></p>
+    <p style="margin-top:10px;">No account? <a href="/register">Register here</a></p>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Submit login form using fetch
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const body = { email: form.email.value, password: form.password.value };
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = '/';
+      } else {
+        document.getElementById('msg').textContent = data.error || 'Login failed';
+      }
+    });
+  </script>
+</body>
+</html>

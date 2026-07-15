@@ -1,0 +1,152 @@
+/* Simple styles for the Flower Shop */
+/* Plain white background with light green accents */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* Simple navbar */
+.navbar {
+  background-color: #e8f5e9; /* light green */
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #a5d6a7;
+}
+
+.navbar h1 {
+  color: #2e7d32;
+  font-size: 22px;
+}
+
+.navbar a {
+  margin-left: 15px;
+  color: #2e7d32;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* Page container */
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+h2 {
+  color: #2e7d32;
+  margin-bottom: 15px;
+}
+
+/* Product grid */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+/* Simple product card */
+.product-card {
+  border: 1px solid #c8e6c9;
+  padding: 15px;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.product-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.product-card p {
+  color: #555;
+  margin-bottom: 8px;
+}
+
+/* Basic button */
+.btn {
+  background-color: #a5d6a7;
+  color: #1b5e20;
+  border: none;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  background-color: #81c784; /* simple hover effect */
+}
+
+/* Forms */
+form {
+  max-width: 400px;
+  margin-top: 15px;
+}
+
+form label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #a5d6a7;
+  font-size: 14px;
+}
+
+/* Table for cart */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #c8e6c9;
+  padding: 8px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background-color: #e8f5e9;
+}
+
+.message {
+  margin-top: 10px;
+  color: #b71c1c;
+  font-size: 14px;
+}
+
+.success {
+  color: #2e7d32;
+}
+
+.product-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}

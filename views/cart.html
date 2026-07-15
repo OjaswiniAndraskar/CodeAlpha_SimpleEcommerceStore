@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flower Shop - Cart</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Flower Shop</h1>
+    <div>
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+      <a href="/cart">Cart (<span id="cart-count">0</span>)</a>
+      <span id="auth-links"></span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>Your Cart</h2>
+    <div id="cart">Loading...</div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Load cart items and show them in a table
+    async function loadCart() {
+      const res = await fetch('/api/cart');
+      const items = await res.json();
+      const container = document.getElementById('cart');
+      if (items.length === 0) {
+        container.innerHTML = '<p>Your cart is empty.</p>';
+        return;
+      }
+      let total = 0;
+      let html = '<table><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>';
+      items.forEach((i) => {
+        const sub = i.price * i.quantity;
+        total += sub;
+        html += `<tr>
+          <td>${i.name}</td>
+          <td>$${i.price}</td>
+          <td>${i.quantity}</td>
+          <td>$${sub}</td>
+          <td><button class="btn" data-id="${i.productId}">Remove</button></td>
+        </tr>`;
+      });
+      html += `</table><p style="margin-top:10px;"><strong>Total: $${total}</strong></p>`;
+      html += `<p style="margin-top:10px;"><a href="/checkout" class="btn">Checkout</a></p>`;
+      container.innerHTML = html;
+
+      // Attach remove handlers
+      container.querySelectorAll('button[data-id]').forEach((b) => {
+        b.addEventListener('click', async () => {
+          await fetch('/api/cart/remove', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId: b.dataset.id }),
+          });
+          loadCart();
+          loadNav();
+        });
+      });
+    }
+    loadCart();
+  </script>
+</body>
+</html>
